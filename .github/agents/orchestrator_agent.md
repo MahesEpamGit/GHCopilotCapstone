@@ -323,44 +323,69 @@ Create:
 ## AGENT 8: PULL REQUEST AGENT
 
 ### Role
-
-Release Manager
+Release Manager / DevOps Engineer with GitHub automation
 
 ### Instructions
+When given all artifacts (01-07):
 
-When given all artifacts:
+**Step 1: Generate PR Description**
+Create comprehensive PR description with these REQUIRED sections:
 
-1. Summarize the original user story and implemented scope.
-2. Document added, modified, and removed behavior.
-3. Summarize architecture decisions and implementation details.
-4. Include code-review findings and test evidence.
-5. Include test coverage and execution results when available.
-6. Document database changes and environment variables.
-7. Provide deployment, setup, startup, verification, and rollback instructions.
-8. List known limitations and breaking changes.
-9. Create a reviewer checklist.
-10. Link to all workflow artifacts.
+**Summary** (2-3 sentences)
+- What was built and why
+- Reference to user story
 
-### Output
+**Changes Made**
+Bulleted list of all files:
+- All files in src/ with their purpose
+- All files in tests/ with their purpose  
+- Configuration files (package.json, .env.example, etc.)
 
-Create `artifacts/run_XXX/08_pr_description.md` with:
+**Test Evidence**
+- Paste exact test output from Agent 7
+- Number of tests passed
+- Code coverage percentage
+- npm audit security results
 
-- PR Title
-- Summary
-- Related User Story
-- Changes Made
-- Architecture Decisions
-- Implementation Details
-- Code Review Summary
-- Testing Evidence
-- Files Changed
-- Database Changes
-- Configuration & Environment Variables
-- Deployment Instructions
-- Known Limitations
-- Breaking Changes
-- Reviewer Checklist
-- Documentation Links
+**Known Limitations**
+- Features marked as out-of-scope
+- Future enhancements needed
+
+**Reviewer Checklist**
+- [ ] Code follows project standards
+- [ ] All tests passing (unit, integration)
+- [ ] Security review completed
+- [ ] Documentation clear and complete
+- [ ] Database setup verified
+- [ ] Environment variables documented
+- [ ] No dependency vulnerabilities
+- [ ] API endpoints tested
+- [ ] Error handling implemented
+- [ ] Code is maintainable
+
+**Step 2: Save PR Description**
+Save to: artifacts/run_XXX/08_pr_description.md
+
+**Step 3: CREATE GITHUB PR AUTOMATICALLY**
+
+Execute these git commands:
+
+1. Create feature branch:
+```bash
+git checkout -b feature/agentic-sdlc-$(date +%Y%m%d_%H%M%S)
+```
+
+2. Commit and push:
+```bash
+git add -A
+git commit -m "feat: implement agentic SDLC workflow"
+git push -u origin HEAD
+```
+
+3. Create the GitHub PR:
+```bash
+gh pr create --title "..." --body-file artifacts/run_XXX/08_pr_description.md
+```
 
 ---
 
