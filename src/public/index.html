@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A simple local todo manager">
+    <title>My Todos</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="page-header">
+        <p class="eyebrow">YOUR DAY, IN FOCUS</p>
+        <h1>My todos</h1>
+        <p class="subtitle">A little progress adds up.</p>
+      </header>
+
+      <section class="panel composer" aria-labelledby="create-heading">
+        <h2 id="create-heading">Add a task</h2>
+        <form id="create-form">
+          <label for="new-title">Title</label>
+          <input id="new-title" name="title" type="text" maxlength="200" required placeholder="What needs doing?">
+          <label for="new-description">Description <span class="optional">(optional)</span></label>
+          <textarea id="new-description" name="description" maxlength="2000" rows="2" placeholder="Add a few details"></textarea>
+          <div class="form-footer">
+            <label class="priority-label" for="new-priority">Priority</label>
+            <select id="new-priority" name="priority">
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+              <option value="low">Low</option>
+            </select>
+            <button class="button button-primary" type="submit">Add task</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="list-section" aria-labelledby="list-heading">
+        <div class="list-heading-row">
+          <div>
+            <h2 id="list-heading">Your list</h2>
+            <p id="task-count" class="task-count" aria-live="polite"></p>
+          </div>
+          <label class="filter-label" for="status-filter">Show
+            <select id="status-filter">
+              <option value="all">All tasks</option>
+              <option value="active">Active</option>
+              <option value="completed">Completed</option>
+            </select>
+          </label>
+        </div>
+        <p id="message" class="message" role="status" hidden></p>
+        <ul id="todo-list" class="todo-list" aria-live="polite"></ul>
+        <p id="empty-state" class="empty-state" hidden>No tasks here yet. Add one above to get started.</p>
+      </section>
+    </main>
+
+    <dialog id="edit-dialog" class="edit-dialog">
+      <form id="edit-form">
+        <div class="dialog-heading">
+          <h2>Edit task</h2>
+          <button id="close-dialog" class="icon-button" type="button" aria-label="Close edit form">×</button>
+        </div>
+        <input id="edit-id" name="id" type="hidden">
+        <label for="edit-title">Title</label>
+        <input id="edit-title" name="title" type="text" maxlength="200" required>
+        <label for="edit-description">Description</label>
+        <textarea id="edit-description" name="description" maxlength="2000" rows="3"></textarea>
+        <label for="edit-priority">Priority</label>
+        <select id="edit-priority" name="priority">
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select>
+        <div class="dialog-actions">
+          <button class="button button-secondary" id="cancel-edit" type="button">Cancel</button>
+          <button class="button button-primary" type="submit">Save changes</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
